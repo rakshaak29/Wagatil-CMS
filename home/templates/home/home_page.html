@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}Home – Mini CMS{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <div class="hero-card">
+        <h2 class="hero-title">How can we help?</h2>
+        <p class="hero-subtitle">
+            Search FAQs, view testimonials, or get started with our call-to-action below.
+        </p>
+        <div class="hero-search">
+            <input type="text" placeholder="Type your question" />
+            <button>Search</button>
+        </div>
+        <div class="hero-tabs">
+            <span class="hero-tab hero-tab-active">General</span>
+            <span class="hero-tab">Pricing</span>
+            <span class="hero-tab">Support</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    {% for block in page.body %}
+        {% include_block block %}
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+<div class="faq-wrapper">
+    <h1> FAQ BLOCK WORKING </h1>
+    <div class="faq-header">
+        <h2>{{ value.title }}</h2>
+        <input type="text" placeholder="Search question here…" class="faq-search">
+    </div>
+
+    <div class="faq-list">
+        {% for item in value.items %}
+            <div class="faq-card">
+                <p class="faq-q">{{ item.question }}</p>
+                <p class="faq-a">{{ item.answer }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
